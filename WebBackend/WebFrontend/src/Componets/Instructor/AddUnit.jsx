@@ -6,15 +6,17 @@ import { Link, useParams } from 'react-router-dom';
 import { RiDeleteBinLine } from "react-icons/ri";
 import { IoCaretBackSharp } from "react-icons/io5";
 import { FiVideo, FiType, FiPlusCircle, FiList } from "react-icons/fi";
+import SideAlertDrawer from '../SideAlertDrawer.jsx';
 
 function AddUnit() {
   const { courseId } = useParams();
   const [course, setCourse] = useState({});
   const [units, setUnits] = useState([]);
+  const [unitToDelete, setUnitToDelete] = useState(null);
 
   useEffect(() => {
     fetchCourses();
-  }, []);
+  }, [courseId]);
 
   const fetchCourses = async () => {
     try {
@@ -47,7 +49,7 @@ function AddUnit() {
     }
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (isSubmitSuccessful) reset();
   }, [isSubmitSuccessful, reset]);
 
@@ -64,41 +66,45 @@ function AddUnit() {
     return "";
   };
 
-  const deleteUnit = async (courseId, unitId) => {
-    if (!window.confirm("Are you sure you want to delete this unit?")) return;
+  const confirmDeleteUnit = async () => {
+    if (!unitToDelete) return;
     try {
-      await axios.delete(`/olms-api/user/courses/delete-unit/${courseId}/unit/${unitId}`);
+      await axios.delete(`/olms-api/user/courses/delete-unit/${courseId}/unit/${unitToDelete._id}`);
       toast.success("Unit removed");
       fetchCourses();
     } catch (err) {
       toast.error(err.response?.data || err.message);
+    } finally {
+      setUnitToDelete(null);
     }
   };
 
   return (
-    <div className="p-6 md:p-8 animate__animated animate__fadeIn">
+    <div style={{maxHeight:"calc(100vh - 100px)"}} className="p-6 md:p-8 bg-[#f8fafc] lg:overflow-hidden flex flex-col animate__animated animate__fadeIn">
       {/* Navigation Header */}
-      <div className="flex items-center gap-4 mb-8">
+      <div className="flex items-center gap-4 mb-6 shrink-0">
         <Link 
           to="/instructor/my-courses" 
-          className="w-12 h-12 flex items-center justify-center rounded-2xl bg-white shadow-sm border border-slate-100 hover:bg-blue-600 hover:text-white transition-all text-slate-600"
+          className="w-12 h-12 flex items-center justify-center rounded-2xl bg-white shadow-sm border border-slate-200/70 hover:bg-[#2563eb] hover:text-white transition-all text-[#1e293b]"
         >
           <IoCaretBackSharp size={24} />
         </Link>
         <div>
-          <h2 className="text-2xl font-black text-slate-900">{course.title}</h2>
-          <p className="text-xs font-bold text-blue-600 uppercase tracking-widest mt-1">Curriculum Builder</p>
+          <h2 className="text-2xl font-black text-[#1e293b]">{course.title}</h2>
+          <p className="text-xs font-bold text-[#2563eb] uppercase tracking-widest mt-1">Curriculum Builder</p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start flex-1 min-h-0">
         
-        {/* Left Column: Form */}
-        <div className="lg:col-span-5">
-          <div className="bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-xl shadow-blue-900/5 sticky top-8">
+        {/* Left Column: Curriculum Builder Box (stopped / pinned in place) */}
+        <div className="lg:col-span-5 lg:sticky lg:top-6">
+          <div className="bg-white rounded-[2rem] p-8 border border-slate-200/70 shadow-xl shadow-blue-900/5 overflow-hidden">
             <div className="flex items-center gap-3 mb-6">
-                <div className="p-2 bg-blue-50 text-blue-600 rounded-lg"><FiPlusCircle /></div>
-                <h3 className="font-bold text-slate-800">Add New Lesson</h3>
+              <div className="p-2.5 bg-blue-50 text-[#2563eb] rounded-xl">
+                <FiPlusCircle size={18} />
+              </div>
+              <h3 className="font-bold text-[#1e293b]">Add New Lesson</h3>
             </div>
             
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
@@ -109,7 +115,7 @@ function AddUnit() {
                 <input 
                   {...register("title", { required: true })} 
                   placeholder="e.g. Introduction to Hooks" 
-                  className="bg-slate-50 border border-slate-100 outline-none focus:border-blue-600 focus:bg-white transition-all rounded-xl p-3 text-sm" 
+                  className="bg-[#f8fafc] text-[#1e293b] border border-slate-200/80 outline-none focus:border-[#2563eb] focus:bg-white transition-all rounded-xl p-3 text-sm" 
                 />
                 {errors.title && <span className="text-[10px] text-red-500 font-bold mt-1">Title is required</span>}
               </div>
@@ -121,14 +127,14 @@ function AddUnit() {
                 <input 
                   {...register("video", { required: true })} 
                   placeholder="https://youtube.com/..." 
-                  className="bg-slate-50 border border-slate-100 outline-none focus:border-blue-600 focus:bg-white transition-all rounded-xl p-3 text-sm" 
+                  className="bg-[#f8fafc] text-[#1e293b] border border-slate-200/80 outline-none focus:border-[#2563eb] focus:bg-white transition-all rounded-xl p-3 text-sm" 
                 />
                 {errors.video && <span className="text-[10px] text-red-500 font-bold mt-1">Video link is required</span>}
               </div>
 
               <button 
                 disabled={isSubmitting}
-                className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl mt-4 hover:bg-blue-600 transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-100"
+                className="w-full bg-[#1e293b] text-white font-bold py-4 rounded-xl mt-4 hover:bg-[#2563eb] transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-900/10 disabled:opacity-60"
               >
                 {isSubmitting ? "Processing..." : "Add to Curriculum"}
               </button>
@@ -136,52 +142,56 @@ function AddUnit() {
           </div>
         </div>
 
-        {/* Right Column: List of Units */}
-        <div className="lg:col-span-7">
-          <div className="flex items-center justify-between mb-6 px-2">
-             <h3 className="font-bold text-slate-800 flex items-center gap-2">
-                <FiList className="text-blue-600" /> Course Content 
-                <span className="text-xs bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full">{units.length} Units</span>
-             </h3>
+        {/* Right Column: Scrollable Course Content */}
+        <div className="lg:col-span-7 lg:h-full flex flex-col min-h-0">
+          <div className="flex items-center justify-between mb-4 px-2 shrink-0">
+            <h3 className="font-bold text-[#1e293b] flex items-center gap-2">
+              <FiList className="text-[#2563eb]" /> Course Content 
+              <span className="text-xs bg-blue-50 text-[#2563eb] font-semibold px-2.5 py-0.5 rounded-full">
+                {units.length} Units
+              </span>
+            </h3>
           </div>
 
-          <div className="space-y-4">
+          <div className="lg:flex-1 lg:overflow-y-auto pr-2 space-y-4">
             {units.length > 0 ? (
               units.map((unit, index) => (
                 <div 
                   key={unit._id} 
-                  className="group bg-white rounded-3xl p-4 border border-slate-100 shadow-sm hover:shadow-md transition-all flex items-center gap-4"
+                  className="group bg-white rounded-2xl p-4 border border-slate-200/70 shadow-sm hover:shadow-md transition-all flex items-center gap-4"
                 >
                   {/* Video Preview Small */}
-                  <div className="relative w-32 h-20 flex-shrink-0 bg-slate-100 rounded-2xl overflow-hidden shadow-inner">
+                  <div className="relative w-32 h-20 flex-shrink-0 bg-[#f8fafc] rounded-xl overflow-hidden border border-slate-100">
                     <iframe
-                        className="absolute inset-0 w-full h-full pointer-events-none"
-                        src={getEmbedUrl(unit.video)} 
-                        title="preview"
+                      className="absolute inset-0 w-full h-full pointer-events-none"
+                      src={getEmbedUrl(unit.video)} 
+                      title="preview"
                     />
-                    <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
+                    <div className="absolute inset-0 bg-slate-900/5 group-hover:bg-transparent transition-colors" />
                   </div>
 
                   {/* Unit Info */}
                   <div className="flex-grow min-w-0">
-                    <span className="text-[10px] font-black text-blue-600/50 uppercase tracking-tighter">Lesson {index + 1}</span>
-                    <h4 className="font-bold text-slate-900 truncate pr-4">{unit.unitTitle}</h4>
-                    <p className="text-[10px] text-slate-400 mt-1">
+                    <span className="text-[10px] font-black text-[#2563eb] uppercase tracking-wider">
+                      Lesson {index + 1}
+                    </span>
+                    <h4 className="font-bold text-[#1e293b] truncate pr-4">{unit.unitTitle}</h4>
+                    <p className="text-[11px] text-slate-400 mt-1">
                       Added {new Date(unit.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}
                     </p>
                   </div>
 
                   {/* Delete Action */}
                   <button 
-                    onClick={() => deleteUnit(courseId, unit._id)} 
-                    className="w-10 h-10 flex items-center justify-center rounded-xl bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all mr-2 shadow-sm shadow-red-100"
+                    onClick={() => setUnitToDelete(unit)} 
+                    className="w-10 h-10 flex items-center justify-center rounded-xl bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition-all mr-2 shadow-sm shrink-0"
                   >
                     <RiDeleteBinLine size={18} />
                   </button>
                 </div>
               ))
             ) : (
-              <div className="text-center py-20 bg-slate-50 rounded-[2.5rem] border border-dashed border-slate-200">
+              <div className="text-center py-20 bg-white rounded-[2rem] border border-dashed border-slate-200">
                 <FiVideo className="mx-auto text-slate-300 text-4xl mb-4" />
                 <p className="text-slate-400 font-medium text-sm">No lessons added to this course yet.</p>
               </div>
@@ -190,6 +200,19 @@ function AddUnit() {
         </div>
 
       </div>
+
+      {/* Alert Card for Unit Delete Confirmation */}
+      <SideAlertDrawer
+        open={Boolean(unitToDelete)}
+        onClose={() => setUnitToDelete(null)}
+        onConfirm={confirmDeleteUnit}
+        variant="danger"
+        badge="Remove Lesson"
+        title={`Delete "${unitToDelete?.unitTitle || 'Lesson'}"?`}
+        description="This lesson and its video link will be removed from the course curriculum."
+        confirmLabel="Yes, Delete"
+        cancelLabel="Cancel"
+      />
     </div>
   );
 }

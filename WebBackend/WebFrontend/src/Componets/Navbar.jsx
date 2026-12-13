@@ -1,18 +1,18 @@
-import React, { useState } from 'react'
-import { Link } from "react-router-dom"
-import { FaUser, FaChevronDown } from "react-icons/fa"; // Added Chevron
-import Logo from "../../public/Logo_Img.png"
+import React, { useState } from 'react';
+import { Link } from "react-router-dom";
+import { FaUser, FaChevronDown } from "react-icons/fa";
+import Logo from "../../public/Logo_Img.png";
 import { useAuth } from "../Context/AuthProvider.jsx";
 import toast from 'react-hot-toast';
 import axios from 'axios';
+import SideAlertDrawer from './SideAlertDrawer.jsx';
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [logoutDrawerOpen, setLogoutDrawerOpen] = useState(false);
   const [authUser, setAuthUser] = useAuth();
 
-  const handleLogout = async () => {
-    const confirmLogout = window.confirm("Are you sure you want to log out?");
-    if (!confirmLogout) return;
+  const confirmLogout = async () => {
     try {
       await axios.post("/olms-api/user/logout");
       sessionStorage.removeItem("OLMS_User");
@@ -37,7 +37,6 @@ function Navbar() {
             <span className='hidden sm:block text-[10px] uppercase tracking-widest text-gray-400 font-semibold'>Classroom</span>
           </div>
         </Link>
-
 
         {/* Auth Actions */}
         <div className="flex items-center gap-4">
@@ -80,7 +79,10 @@ function Navbar() {
                       <p className="text-xs text-gray-400 truncate">{authUser.user.email || 'Student'}</p>
                     </div>
                     <button 
-                      onClick={handleLogout} 
+                      onClick={() => {
+                        setIsOpen(false);
+                        setLogoutDrawerOpen(true);
+                      }} 
                       className="w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-red-50 font-semibold transition"
                     >
                       Log Out
@@ -92,8 +94,21 @@ function Navbar() {
           )}
         </div>
       </nav>
+
+      {/* Side Alert Drawer for Logout Confirmation */}
+      <SideAlertDrawer
+        open={logoutDrawerOpen}
+        onClose={() => setLogoutDrawerOpen(false)}
+        onConfirm={confirmLogout}
+        variant="danger"
+        badge="Session Ending"
+        title="Log Out of HS Classroom?"
+        description="You will be signed out of your current session and returned to the home screen."
+        confirmLabel="Yes, Log Out"
+        cancelLabel="Stay Signed In"
+      />
     </>
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;

@@ -47,13 +47,6 @@ function NotFound() {
             <FiHome /> Back to Dashboard
           </button>
         </div>
-
-        {/* Decorative Footer */}
-        <div className="mt-20 pt-8 border-t border-slate-200/60 max-w-xs mx-auto">
-          <p className="text-[10px] font-black text-slate-300 uppercase tracking-[0.3em]">
-            HSclassroom Learning Engine
-          </p>
-        </div>
       </div>
     </div>
   );

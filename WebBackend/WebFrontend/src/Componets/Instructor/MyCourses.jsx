@@ -3,12 +3,14 @@ import { useAuth } from "../../Context/AuthProvider.jsx";
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import axios from 'axios';
-import { FiPlus, FiTrash2, FiEdit3, FiCalendar, FiBookOpen } from 'react-icons/fi';
+import { FiPlus, FiTrash2, FiCalendar, FiBookOpen } from 'react-icons/fi';
+import SideAlertDrawer from '../SideAlertDrawer.jsx';
 
 function MyCourses() {
   const navigate = useNavigate();
   const [authUser] = useAuth();
   const [courses, setCourses] = useState([]);
+  const [selectedCourse, setSelectedCourse] = useState(null);
 
   useEffect(() => {
     fetchCourses();
@@ -23,14 +25,16 @@ function MyCourses() {
     }
   };
 
-  const deleteCourse = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this course? This action cannot be undone.")) return;
+  const confirmDeleteCourse = async () => {
+    if (!selectedCourse) return;
     try {
-      await axios.delete(`/olms-api/user/courses/delete-course/${id}`);
-      setCourses(courses.filter(course => course._id !== id));
+      await axios.delete(`/olms-api/user/courses/delete-course/${selectedCourse._id}`);
+      setCourses((prev) => prev.filter((course) => course._id !== selectedCourse._id));
       toast.success("Course removed successfully");
     } catch (err) {
       toast.error("Delete failed: " + (err.response?.data || err.message));
+    } finally {
+      setSelectedCourse(null);
     }
   };
 
@@ -104,7 +108,7 @@ function MyCourses() {
                     <FiPlus /> Add Unit
                   </button>
                   <button 
-                    onClick={() => deleteCourse(course._id)}
+                    onClick={() => setSelectedCourse(course)}
                     className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-red-50 text-red-600 font-bold text-xs hover:bg-red-600 hover:text-white transition-all"
                   >
                     <FiTrash2 /> Delete
@@ -122,6 +126,19 @@ function MyCourses() {
           </div>
         )}
       </div>
+
+      {/* Centered Alert Card for Delete Confirmation */}
+      <SideAlertDrawer
+        open={Boolean(selectedCourse)}
+        onClose={() => setSelectedCourse(null)}
+        onConfirm={confirmDeleteCourse}
+        variant="danger"
+        badge="Delete Course"
+        title={`Delete "${selectedCourse?.title || 'Course'}"?`}
+        description="This action cannot be undone. All units and materials inside this course will be permanently removed."
+        confirmLabel="Yes, Delete"
+        cancelLabel="Cancel"
+      />
     </div>
   );
 }

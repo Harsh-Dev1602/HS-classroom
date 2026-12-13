@@ -23,7 +23,7 @@ function StudentDashboard() {
   }, []);
 
   return (
-    <div className="p-6 md:p-10 bg-[#f8fafc] min-h-screen">
+    <div className="p-6 md:p-10 bg-[#f8fafc]">
       {/* Header Section */}
       <div className="mb-10 animate__animated animate__fadeIn">
         <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900">

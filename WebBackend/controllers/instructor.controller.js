@@ -19,7 +19,7 @@ import bcrypt from 'bcrypt';
     });
 
     await newInstructor.save();
-    console.log('🧑‍💼 Default Instructor created');
+    console.log('🧑‍💼 Default !nstructor created');
   } catch (error) {
     console.error('❌ Error:  default Instructor not created:', error.message);
   }

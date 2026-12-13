@@ -25,8 +25,8 @@ const URL = process.env.MONGODB_URL
 try {
   mongoose.connect(URL);
   console.log("Online learning management system  connected to mongoose db..");
-  await seedAdmin();
-  await seedInstructor();
+  // await seedAdmin();
+  // await seedInstructor();
 } catch (error) {
   console.log(error);
 }

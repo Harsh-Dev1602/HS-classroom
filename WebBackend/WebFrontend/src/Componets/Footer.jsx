@@ -1,13 +1,14 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn } from "react-icons/fa"
+import { FiCode } from 'react-icons/fi';
 import Logo from "../../public/Logo_Img.png"
 
 function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-300 pt-16 pb-8 px-6 md:px-20 rounded-t-[3rem] mt-20">
+    <footer className="bg-slate-900 text-slate-300 pt-16 pb-8 px-6 md:px-20">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-        
+
         {/* Brand Column */}
         <div className="space-y-6">
           <Link to="/" className='flex items-center rounded-2xl bg-white gap-2'>
@@ -53,9 +54,9 @@ function Footer() {
           <h4 className="text-white font-bold mb-6 text-lg">Stay Updated</h4>
           <p className="text-sm text-slate-400 mb-4">Subscribe to get the latest course updates and news.</p>
           <div className="relative">
-            <input 
-              type="email" 
-              placeholder="Your email" 
+            <input
+              type="email"
+              placeholder="Your email"
               className="w-full bg-slate-800 border border-slate-700 rounded-full py-3 px-6 text-sm focus:outline-none focus:border-blue-500"
             />
             <button className="absolute right-1 top-1 bottom-1 bg-blue-600 text-white px-4 rounded-full text-xs font-bold hover:bg-blue-700 transition">
@@ -65,9 +66,22 @@ function Footer() {
         </div>
       </div>
 
+
       {/* Bottom Bar */}
       <div className="mt-16 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium">
         <p>© {new Date().getFullYear()} HSclassroom. All rights reserved.</p>
+        <br />
+        <div
+          className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 shadow-xs text-xs text-slate-500'
+        >
+          <span className="w-5 h-5 rounded-full bg-blue-50 text-[#2563eb] flex items-center justify-center shrink-0">
+            <FiCode size={12} />
+          </span>
+          <span className="font-medium">Powered by</span>
+          <span className="font-extrabold text-[#1e293b] tracking-tight">
+            Harsh <span className="text-[#2563eb]">Dev</span>
+          </span>
+        </div>
         <div className="flex gap-6">
           <a href="#" className="hover:text-white">Privacy Policy</a>
           <a href="#" className="hover:text-white">Terms of Service</a>

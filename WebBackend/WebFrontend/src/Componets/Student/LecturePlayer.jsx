@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useParams, Link } from 'react-router-dom';
 import { IoCaretBackSharp } from "react-icons/io5";
-import { FiPlay, FiFileText, FiChevronRight } from "react-icons/fi";
+import { FiPlay, FiChevronRight } from "react-icons/fi";
 
 function LecturePlayer() {
     const { courseId } = useParams();
@@ -12,7 +12,7 @@ function LecturePlayer() {
 
     useEffect(() => {
         fetchCourses();
-    }, []);
+    }, [courseId]);
 
     const fetchCourses = async () => {
         try {
@@ -42,98 +42,93 @@ function LecturePlayer() {
         return url;
     };
 
+    const activeIndex = units.findIndex((u) => u._id === selectedVideo?._id);
+
     return (
-        <div className="flex flex-col lg:flex-row w-full min-h-[calc(100vh-80px)] bg-slate-50">
+        <div style={{height:"calc(100vh - 100px)"}} className="flex flex-col lg:flex-row w-full  lg:overflow-hidden bg-[#f8fafc]">
             
-            {/* Main Player Area - Occupies the left/center */}
-            <main className="flex-grow p-4 lg:p-8">
-                <div className="max-w-5xl mx-auto">
+            {/* Main Player Area - Single-screen fit on desktop, smooth flow on mobile */}
+            <main className="flex-1 p-3 sm:p-4 lg:p-6 flex flex-col justify-center min-h-0 lg:overflow-hidden">
+                <div className="max-w-4xl w-full mx-auto flex flex-col min-h-0">
                     {/* Breadcrumbs / Back button */}
-                    <div className="flex items-center gap-4 mb-6">
+                    <div className="flex items-center gap-3 mb-3 sm:mb-4 shrink-0">
                         <Link 
                             to="/student" 
-                            className="flex items-center justify-center w-10 h-10 rounded-full bg-white shadow-sm border border-slate-200 text-slate-600 hover:bg-blue-600 hover:text-white transition-all"
+                            className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white shadow-xs border border-slate-200/80 text-[#1e293b] hover:bg-[#2563eb] hover:text-white transition-all shrink-0"
                         >
                             <IoCaretBackSharp />
                         </Link>
-                        <div>
-                            <p className="text-xs font-bold text-blue-600 uppercase tracking-widest">Currently Playing</p>
-                            <h2 className="text-xl font-bold text-slate-900">{selectedVideo?.unitTitle || "Select a Lesson"}</h2>
+                        <div className="min-w-0">
+                            <p className="text-[10px] sm:text-[11px] font-bold text-[#2563eb] uppercase tracking-wider">
+                                {activeIndex >= 0 ? `Lecture ${activeIndex + 1}` : "Introduction"}
+                            </p>
+                            <h2 className="text-base sm:text-lg lg:text-xl font-bold text-[#1e293b] truncate">
+                                {selectedVideo?.unitTitle || "Select a Lesson"}
+                            </h2>
                         </div>
                     </div>
 
                     {selectedVideo ? (
-                        <div className="animate__animated animate__fadeIn">
-                            {/* Video Container with 16:9 Aspect Ratio */}
-                            <div className="relative pt-[56.25%] bg-black rounded-[2rem] overflow-hidden shadow-2xl shadow-blue-900/10">
-                                <iframe
-                                    className="absolute inset-0 w-full h-full"
-                                    src={selectedVideo.embedUrl}
-                                    title={selectedVideo.unitTitle}
-                                    frameBorder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                    allowFullScreen
-                                />
-                            </div>
-
-                            {/* Lesson Description Area */}
-                            <div className="mt-8 bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm">
-                                <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                                    <FiFileText className="text-blue-600" /> Lesson Description
-                                </h3>
-                                <p className="text-slate-600 leading-relaxed">
-                                    This lesson covers the core fundamentals of {selectedVideo.unitTitle}. 
-                                    Follow along with the examples provided in the video to strengthen your understanding.
-                                </p>
-                            </div>
+                        <div className="relative w-full pt-[56.25%] bg-slate-900 rounded-xl sm:rounded-2xl overflow-hidden shadow-xl border border-slate-200/70 shrink-0">
+                            <iframe
+                                className="absolute inset-0 w-full h-full"
+                                src={selectedVideo.embedUrl}
+                                title={selectedVideo.unitTitle}
+                                frameBorder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowFullScreen
+                            />
                         </div>
                     ) : (
-                        <div className="flex flex-col items-center justify-center h-96 text-slate-400">
-                            <FiPlay size={48} className="mb-4 opacity-20" />
-                            <p>Select a lesson from the curriculum to begin</p>
+                        <div className="flex flex-col items-center justify-center h-60 sm:h-72 bg-white rounded-xl sm:rounded-2xl border border-slate-200/70 text-slate-400 px-4 text-center">
+                            <FiPlay size={36} className="mb-3 opacity-30" />
+                            <p className="text-sm font-medium">Select a lesson from the curriculum to begin</p>
                         </div>
                     )}
                 </div>
             </main>
 
-            {/* Sidebar - Occupies the right on desktop */}
-            <aside className="w-full lg:w-[400px] bg-white border-l border-slate-200 flex flex-col h-screen lg:h-[calc(100vh-80px)] sticky top-0">
-                <div className="p-6 border-b border-slate-100 bg-slate-50/50">
-                    <h3 className="font-extrabold text-slate-900 flex items-center gap-2">
-                        Course Content <span className="bg-blue-100 text-blue-700 text-[10px] px-2 py-1 rounded-full">{units.length} Lessons</span>
+            {/* Sidebar - Only Course Content scrolls */}
+            <aside className="w-full lg:w-[400px] bg-white border-t lg:border-t-0 lg:border-l border-slate-200/80 flex flex-col h-[360px] sm:h-[420px] lg:h-full shrink-0 min-h-0 overflow-hidden">
+                <div className="p-4 sm:p-5 border-b border-slate-100 bg-[#f8fafc] shrink-0">
+                    <h3 className="font-extrabold text-sm sm:text-base text-[#1e293b] flex items-center justify-between gap-2">
+                        <span>Course Content</span>
+                        <span className="bg-blue-50 text-[#2563eb] border border-blue-100 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+                            {units.length} Lessons
+                        </span>
                     </h3>
                 </div>
 
-                <div className="flex-grow overflow-y-auto p-4 space-y-2">
+                <div className="flex-1 overflow-y-auto p-3 sm:p-3.5 space-y-2 min-h-0">
                     {units.map((unit, index) => {
                         const isActive = selectedVideo?._id === unit._id;
                         return (
                             <button
                                 key={unit._id}
                                 onClick={() => setSelectedVideo({ ...unit, embedUrl: getEmbedUrl(unit.video) })}
-                                className={`w-full flex items-center gap-4 p-4 rounded-2xl text-left transition-all group ${
+                                className={`w-full flex items-center gap-3 sm:gap-3.5 p-3 sm:p-3.5 rounded-xl sm:rounded-2xl text-left transition-all group ${
                                     isActive 
-                                    ? "bg-blue-600 text-white shadow-lg shadow-blue-200" 
-                                    : "bg-white hover:bg-slate-50 border border-transparent hover:border-slate-200"
+                                    ? "bg-[#2563eb] text-white shadow-md shadow-blue-600/20" 
+                                    : "bg-white hover:bg-[#f8fafc] border border-slate-100 hover:border-slate-200"
                                 }`}
                             >
-                                <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${
-                                    isActive ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"
+                                <div className={`flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl flex items-center justify-center text-xs font-bold ${
+                                    isActive ? "bg-white/20 text-white" : "bg-[#f8fafc] text-[#1e293b] border border-slate-200/70"
                                 }`}>
                                     {index + 1}
                                 </div>
                                 <div className="flex-grow min-w-0">
-                                    <p className={`text-sm font-bold truncate ${isActive ? "text-white" : "text-slate-800"}`}>
+                                    <p className={`text-xs sm:text-sm font-bold truncate ${isActive ? "text-white" : "text-[#1e293b]"}`}>
                                         {unit.unitTitle}
                                     </p>
-                                    <div className="flex items-center gap-2 mt-1">
-                                        <FiPlay size={10} className={isActive ? "text-white/70" : "text-blue-600"} />
-                                        <span className={`text-[10px] uppercase tracking-wider font-semibold ${isActive ? "text-white/70" : "text-slate-400"}`}>
-                                            Video Lesson
+                                    <div className="flex items-center gap-1.5 mt-1">
+                                        <FiPlay size={10} className={isActive ? "text-white/80" : "text-[#2563eb]"} />
+                                        <span className={`text-[10px] uppercase tracking-wider font-semibold ${isActive ? "text-white/80" : "text-slate-400"}`}>
+                                            Lecture {index + 1}
                                         </span>
                                     </div>
                                 </div>
-                                {!isActive && <FiChevronRight className="text-slate-300 group-hover:text-slate-500" />}
+                                {!isActive && <FiChevronRight className="text-slate-300 group-hover:text-slate-500 shrink-0" />}
                             </button>
                         );
                     })}

@@ -11,16 +11,19 @@ import Login from './Componets/LogIn.jsx';
 import Dashboard from './Componets/Dashboard.jsx';
 import NotFound from "./Componets/NotFound.jsx";
 
+import ManageCourses from './Componets/Admin/ManageCourses.jsx';
 import AdminDashboard from './Componets/Admin/AdminDashboard.jsx';
-import InstructorDashboard from './Componets/Instructor/InstructorDashboard.jsx';
-import StudentDashboard from './Componets/Student/StudentDashboard.jsx';
 
-import Loader from './Loading/Loader.jsx';
+import InstructorDashboard from './Componets/Instructor/InstructorDashboard.jsx';
 import MyCourses from './Componets/Instructor/MyCourses.jsx';
 import CreateCourse from './Componets/Instructor/CreateCourse.jsx';
 import AddUnit from './Componets/Instructor/AddUnit.jsx';
 
+import StudentDashboard from './Componets/Student/StudentDashboard.jsx';
 import LecturePlayer from './Componets/Student/LecturePlayer.jsx';
+
+import Loader from './Loading/Loader.jsx';
+
 
 function App() {
   const [authUser] = useAuth();
@@ -51,6 +54,7 @@ function App() {
               {/* Admin */}
               <Route path="/admin-dashboard" element={authUser?.user?.role === "@dmin" ? <Dashboard /> : <Navigate to="/" />} >
                 <Route index element={<AdminDashboard />} />
+                <Route path="manage-courses" element={<ManageCourses/>} />
               </Route>
 
               {/* Instructor with nested routes */}
@@ -81,24 +85,42 @@ function App() {
         </div>
       )}
 
-      {/* Theme-matching Toast notifications */}
       <Toaster
-        position="bottom-center"
+        position="top-center"
         reverseOrder={false}
+        gutter={12}
+        containerStyle={{
+          top: 20,
+          right: 20,
+        }}
         toastOptions={{
-          className: 'rounded-2xl shadow-2xl border border-gray-100',
+          duration: 3000,
+          className: 'rounded-2xl shadow-lg border border-slate-200/80',
           style: {
-            padding: '16px 24px',
-            fontSize: '16px',
-            fontWeight: "600",
-            color: "#1e293b",
-            backgroundColor: "white",
-            maxWidth: '500px'
+            padding: '12px 18px',
+            fontSize: '14px',
+            fontWeight: '600',
+            color: '#1e293b',
+            backgroundColor: '#ffffff',
+            borderRight: '4px solid #2563eb',
+            maxWidth: '380px',
           },
           success: {
             iconTheme: {
-              primary: '#2563eb', // Theme blue
-              secondary: 'white',
+              primary: '#2563eb',
+              secondary: '#ffffff',
+            },
+            style: {
+              borderRight: '4px solid #2563eb',
+            },
+          },
+          error: {
+            iconTheme: {
+              primary: '#ef4444',
+              secondary: '#ffffff',
+            },
+            style: {
+              borderRight: '4px solid #ef4444',
             },
           },
         }}

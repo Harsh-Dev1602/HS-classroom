@@ -12,7 +12,7 @@ function Sidebar() {
     const menuConfig = {
         "@dmin": [
             { id: 0, label: "Dashboard", icon: <MdDashboardCustomize />, path: "/admin-dashboard" },
-            { id: 1, label: "Manage Courses", icon: <IoBookmarksOutline />, path: "/admin/courses" },
+            { id: 1, label: "Manage Courses", icon: <IoBookmarksOutline />, path: "/admin-dashboard/manage-courses" },
             { id: 2, label: "Manage Users", icon: <HiUserGroup />, path: "/admin/users" },
         ],
         instructor: [
