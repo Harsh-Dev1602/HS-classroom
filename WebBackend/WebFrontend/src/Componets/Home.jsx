@@ -99,7 +99,7 @@ function Home() {
   return (
     <div className="bg-white font-sans text-[#1e293b]">
       {/* Hero Section */}
-      <section className="relative flex flex-col md:flex-row items-center justify-between px-6 md:px-20 py-16 bg-gradient-to-r from-blue-50 to-transparent overflow-hidden">
+      <section className="relative flex flex-col md:flex-row items-center justify-between px-6 md:px-20 py-16 bg-linear-to-r from-blue-50 to-transparent overflow-hidden">
         <div className="md:w-1/2 space-y-6 z-10">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-[#2563eb] font-semibold tracking-wide uppercase text-xs">
             <FiPlayCircle size={14} /> Better Learning Future With Us
@@ -139,7 +139,7 @@ function Home() {
         
         <div className="md:w-1/2 mt-10 md:mt-0 relative">
           <img src={bgImg} className="z-10 relative w-full h-auto object-contain" alt="Hero" />
-          <div className="absolute -top-10 -right-10 h-64 w-64 bg-blue-100 rounded-full filter blur-3xl opacity-50 -z-0"></div>
+          <div className="absolute -top-10 -right-10 h-64 w-64 bg-blue-100 rounded-full filter blur-3xl opacity-50 z-0"></div>
         </div>
       </section>
 

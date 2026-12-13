@@ -14,7 +14,7 @@ function NotFound() {
             404
           </h1>
           <div className="absolute inset-0 flex flex-col items-center justify-center pt-10">
-            <div className="w-20 h-20 bg-blue-600 rounded-[2rem] flex items-center justify-center text-white text-4xl shadow-2xl shadow-blue-200 animate-bounce">
+            <div className="w-20 h-20 bg-blue-600 rounded-4xl flex items-center justify-center text-white text-4xl shadow-2xl shadow-blue-200 animate-bounce">
               <FiAlertCircle />
             </div>
           </div>

@@ -23,7 +23,7 @@ function Review() {
     ];
 
     return (
-        <section className="py-20 bg-gradient-to-b from-white to-blue-50/50">
+        <section className="py-20 bg-linear-to-b from-white to-blue-50/50">
             <div className="max-w-6xl mx-auto px-6 text-center">
                 {/* Header Section */}
                 <span className="text-blue-600 font-bold uppercase tracking-widest text-sm">Testimonials</span>

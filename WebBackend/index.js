@@ -7,8 +7,8 @@ import fs from "fs";
 
 import cookieParser from "cookie-parser";
 import swaggerUi from "swagger-ui-express";
-import seedAdmin from "./controllers/admin.controller.js";
-import seedInstructor from "./controllers/instructor.controller.js";
+// import seedAdmin from "./controllers/admin.controller.js";
+// import seedInstructor from "./controllers/instructor.controller.js";
 import userRouter from "./routes/user.route.js";
 import courseRoutes from "./routes/course.route.js"
 

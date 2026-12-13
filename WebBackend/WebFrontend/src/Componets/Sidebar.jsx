@@ -29,7 +29,7 @@ function Sidebar() {
 
 
             {/* Navigation Links */}
-            <nav className="flex-grow space-y-2">
+            <nav className=" grow space-y-2">
                 {items.map((item) => {
                     const isActive = location.pathname === item.path;
                     
